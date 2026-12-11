@@ -1,7 +1,7 @@
 
 const { default: TelegramBot } = require("node-telegram-bot-api")
 const { kategoriyalar, mahsulotlar } = require("./datas")
-const token = "8242629474:AAHE8JqBkplkYuRaah9Fh9jDCqE6I_mXIgc"
+const token = "token"
 
 const bot = new TelegramBot(token, {
     polling: true
@@ -104,7 +104,7 @@ bot.on("callback_query", (query) => {
         bot.sendMessage(chat_id, `Mahsulot haqida ma'lumotlar:\n\nMahsulot nomi: ${product.name}\nNarxi: ${product.price} so'm`, {
             reply_markup: {
                 inline_keyboard: [
-                    [{ text: "Orqaga", callback_data: `order=view_products=${event[3]}`}]
+                    [{ text: "Orqaga", callback_data: `order=view_products=${event[3]}` }]
                 ]
             }
         })
